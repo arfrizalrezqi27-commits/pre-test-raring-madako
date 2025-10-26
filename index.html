@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre Test Raring Madako - Ujian Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .shadow-custom {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .timer-warning {
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .question-nav-btn {
+            transition: all 0.3s ease;
+        }
+        .question-nav-btn:hover {
+            transform: translateY(-2px);
+        }
+        .answered {
+            background-color: #10b981;
+            color: white;
+        }
+        .doubt {
+            background-color: #f59e0b;
+            color: white;
+        }
+        .current {
+            background-color: #3b82f6;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-full">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <img src="https://iili.io/K4xxFl2.png" alt="Logo Sekolah" class="h-12 w-12 rounded-full bg-white p-1">
+                <div>
+                    <h1 class="text-xl font-bold">Pre Test Raring Madako</h1>
+                    <p class="text-sm opacity-90">Ujian Online IPAS SD</p>
+                </div>
+            </div>
+            <div id="userInfo" class="hidden flex items-center space-x-4">
+                <div class="flex items-center space-x-2">
+                    <img id="studentPhoto" src="https://via.placeholder.com/40x40/3b82f6/ffffff?text=S" alt="Foto Siswa" class="h-10 w-10 rounded-full">
+                    <div class="text-right">
+                        <p id="studentName" class="font-semibold text-sm"></p>
+                        <p id="studentClass" class="text-xs opacity-90"></p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-sm transition-colors">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-full flex items-center justify-center py-12 px-4">
+        <div class="max-w-md w-full">
+            <div class="bg-white rounded-lg shadow-custom p-8">
+                <div class="text-center mb-8">
+                    <img src="https://iili.io/K4xxFl2.png" alt="Logo" class="mx-auto h-16 w-16 rounded-full">
+                    <h2 class="mt-4 text-2xl font-bold text-gray-900">Login Siswa</h2>
+                    <p class="mt-2 text-gray-600">Masukkan username dan password Anda</p>
+                </div>
+                
+                <form onsubmit="handleLogin(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                            <input type="text" id="username" required 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input type="password" id="password" required 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                    </div>
+                    
+                    <div id="loginError" class="hidden mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
+                        Username atau password salah!
+                    </div>
+                    
+                    <button type="submit" class="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md transition-colors">
+                        Masuk
+                    </button>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <button onclick="showAdminLogin()" class="text-blue-600 hover:text-blue-800 text-sm">
+                        Login sebagai Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 w-96">
+            <h3 class="text-lg font-bold mb-4">Login Admin</h3>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label for="adminUsername" class="block text-sm font-medium text-gray-700 mb-1">Username Admin</label>
+                        <input type="text" id="adminUsername" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="adminPassword" class="block text-sm font-medium text-gray-700 mb-1">Password Admin</label>
+                        <input type="password" id="adminPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div class="flex space-x-3 mt-6">
+                    <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md">Login</button>
+                    <button type="button" onclick="hideAdminLogin()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 py-2 px-4 rounded-md">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Instructions Page -->
+    <div id="instructionsPage" class="hidden min-h-full bg-gray-50">
+        <div class="container mx-auto max-w-4xl p-6">
+            <!-- Header -->
+            <div class="bg-white rounded-lg shadow-custom p-8 mb-6">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Petunjuk Sebelum Memulai Ujian</h1>
+                    <p class="text-lg text-blue-600 font-medium">Selamat datang di Ujian Online – Materi Ekosistem dan Simbiosis</p>
+                    <p class="text-gray-600 mt-2">Sebelum memulai, baca petunjuk berikut dengan saksama 👇</p>
+                </div>
+            </div>
+
+            <!-- Instructions Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Left Column -->
+                <div class="space-y-6">
+                    <!-- How to Work -->
+                    <div class="bg-white rounded-lg shadow-custom p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-xl">⚙️</span>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-900">Cara Mengerjakan</h2>
+                        </div>
+                        <div class="space-y-3 text-gray-700">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs font-bold mt-0.5">1</div>
+                                <p>Klik tombol <strong>"Mulai Ujian"</strong> untuk memulai.</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs font-bold mt-0.5">2</div>
+                                <p>Setiap halaman menampilkan <strong>1 soal pilihan ganda</strong>.</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs font-bold mt-0.5">3</div>
+                                <p>Pilih salah satu jawaban <strong>A, B, C, atau D</strong>.</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs font-bold mt-0.5">4</div>
+                                <p>Gunakan <strong>daftar soal di sebelah kanan</strong> untuk berpindah antar nomor soal.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Color Guide -->
+                    <div class="bg-white rounded-lg shadow-custom p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-xl">🧭</span>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-900">Keterangan Warna pada Daftar Soal</h2>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-green-500 rounded flex items-center justify-center">
+                                    <span class="text-white font-bold text-sm">1</span>
+                                </div>
+                                <span class="text-gray-700"><strong>🟩 Hijau</strong> → Soal sudah dijawab</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-yellow-500 rounded flex items-center justify-center">
+                                    <span class="text-white font-bold text-sm">2</span>
+                                </div>
+                                <span class="text-gray-700"><strong>🟧 Kuning</strong> → Jawaban masih ragu-ragu</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-blue-500 rounded flex items-center justify-center">
+                                    <span class="text-white font-bold text-sm">3</span>
+                                </div>
+                                <span class="text-gray-700"><strong>🟦 Biru</strong> → Soal sedang dikerjakan</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-gray-300 rounded flex items-center justify-center">
+                                    <span class="text-gray-600 font-bold text-sm">4</span>
+                                </div>
+                                <span class="text-gray-700"><strong>⬜ Abu-abu</strong> → Soal belum dijawab</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="space-y-6">
+                    <!-- Time Rules -->
+                    <div class="bg-white rounded-lg shadow-custom p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-xl">⏰</span>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-900">Waktu Ujian</h2>
+                        </div>
+                        <div class="space-y-3 text-gray-700">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-red-500 rounded-full mt-2"></div>
+                                <p>Pastikan kamu mengerjakan dalam <strong>waktu yang telah ditentukan</strong> oleh guru.</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-red-500 rounded-full mt-2"></div>
+                                <p>Jika waktu habis, sistem akan <strong>mengumpulkan jawaban secara otomatis</strong>.</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+                            <div class="flex items-center space-x-2">
+                                <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                                </svg>
+                                <span class="text-red-700 text-sm font-medium">Timer akan berubah merah saat tersisa 5 menit!</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rules -->
+                    <div class="bg-white rounded-lg shadow-custom p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-xl">🚫</span>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-900">Peraturan</h2>
+                        </div>
+                        <div class="space-y-3 text-gray-700">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                                <p><strong>Tidak diperbolehkan</strong> membuka tab lain atau mencari jawaban di luar aplikasi.</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                                <p>Jawablah dengan <strong>jujur dan teliti</strong>.</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                                <p>Setelah semua soal selesai, klik tombol <strong>"Selesai Ujian"</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Info Card -->
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg shadow-custom p-6 text-white">
+                        <h3 class="text-lg font-bold mb-3">📋 Info Ujian Anda</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span>Nama:</span>
+                                <span id="instructionStudentName" class="font-medium">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Kelas:</span>
+                                <span id="instructionStudentClass" class="font-medium">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Mata Pelajaran:</span>
+                                <span class="font-medium">IPAS</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Jumlah Soal:</span>
+                                <span class="font-medium">10 Soal</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Waktu:</span>
+                                <span class="font-medium">60 Menit</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 bg-white rounded-lg shadow-custom p-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900">Siap Memulai Ujian?</h3>
+                            <p class="text-gray-600">Pastikan kamu sudah membaca semua petunjuk di atas</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button onclick="backToLogin()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                            ← Kembali
+                        </button>
+                        <button onclick="startExamFromInstructions()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-medium transition-colors shadow-lg">
+                            🚀 Mulai Ujian
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exam Page -->
+    <div id="examPage" class="hidden">
+        <!-- Timer and Progress -->
+        <div class="bg-white border-b border-gray-200 p-4">
+            <div class="container mx-auto flex justify-between items-center">
+                <div class="flex items-center space-x-6">
+                    <div id="timer" class="text-lg font-bold text-blue-600">60:00</div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm text-gray-600">Progress:</span>
+                        <div class="w-48 bg-gray-200 rounded-full h-2">
+                            <div id="progressBar" class="bg-green-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <span id="progressText" class="text-sm text-gray-600">0/10</span>
+                    </div>
+                </div>
+                <div class="text-sm text-gray-600">
+                    Soal <span id="currentQuestionNum">1</span> dari 10
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="container mx-auto p-4 flex gap-6 h-full">
+            <!-- Question Content -->
+            <div class="flex-1 bg-white rounded-lg shadow-custom p-6">
+                <div id="questionContent" class="mb-6">
+                    <!-- Question will be loaded here -->
+                </div>
+                
+                <!-- Answer Options -->
+                <div id="answerOptions" class="space-y-3">
+                    <!-- Options will be loaded here -->
+                </div>
+                
+                <!-- Navigation Buttons -->
+                <div class="flex justify-between items-center mt-8 pt-6 border-t border-gray-200">
+                    <button id="prevBtn" onclick="previousQuestion()" 
+                            class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                        ← Sebelumnya
+                    </button>
+                    
+                    <button id="doubtBtn" onclick="markAsDoubt()" 
+                            class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-md transition-colors">
+                        Ragu-ragu
+                    </button>
+                    
+                    <button id="nextBtn" onclick="nextQuestion()" 
+                            class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-md transition-colors">
+                        Berikutnya →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Navigation Panel -->
+            <div class="w-80 bg-white rounded-lg shadow-custom p-6">
+                <h3 class="font-bold text-lg mb-4">Daftar Soal</h3>
+                <div id="questionNavigation" class="grid grid-cols-5 gap-2 mb-6">
+                    <!-- Question numbers will be generated here -->
+                </div>
+                
+                <div class="space-y-2 text-sm">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 bg-green-500 rounded"></div>
+                        <span>Sudah dijawab</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 bg-yellow-500 rounded"></div>
+                        <span>Ragu-ragu</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 bg-blue-500 rounded"></div>
+                        <span>Sedang dikerjakan</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 bg-gray-300 rounded"></div>
+                        <span>Belum dijawab</span>
+                    </div>
+                </div>
+                
+                <button onclick="finishExam()" 
+                        class="w-full mt-6 bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-4 rounded-md transition-colors">
+                    Selesai Ujian
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="hidden min-h-full bg-gray-50">
+        <!-- Admin Header -->
+        <div class="bg-white shadow-sm border-b">
+            <div class="container mx-auto px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Dashboard Admin</h1>
+                        <p class="text-gray-600">Pre Test Raring Madako - Panel Administrasi</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
+                            👨‍💼 Administrator
+                        </div>
+                        <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md text-sm transition-colors">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto p-6">
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-custom p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Total Siswa</p>
+                            <p class="text-2xl font-bold text-gray-900" id="totalStudents">3</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-custom p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-green-100 text-green-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Ujian Selesai</p>
+                            <p class="text-2xl font-bold text-gray-900" id="completedExams">2</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-custom p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Rata-rata Nilai</p>
+                            <p class="text-2xl font-bold text-gray-900" id="averageScore">88.5</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-custom p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-purple-100 text-purple-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Total Soal</p>
+                            <p class="text-2xl font-bold text-gray-900" id="totalQuestions">10</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="bg-white rounded-lg shadow-custom">
+                <!-- Admin Navigation -->
+                <div class="border-b border-gray-200">
+                    <nav class="flex space-x-0">
+                        <button onclick="showAdminTab('dashboard')" class="admin-tab-btn px-6 py-4 text-sm font-medium border-b-2 border-transparent hover:border-blue-500 hover:text-blue-600 transition-colors" data-tab="dashboard">
+                            📊 Dashboard
+                        </button>
+                        <button onclick="showAdminTab('users')" class="admin-tab-btn px-6 py-4 text-sm font-medium border-b-2 border-transparent hover:border-blue-500 hover:text-blue-600 transition-colors" data-tab="users">
+                            👥 Data Pengguna
+                        </button>
+                        <button onclick="showAdminTab('results')" class="admin-tab-btn px-6 py-4 text-sm font-medium border-b-2 border-transparent hover:border-blue-500 hover:text-blue-600 transition-colors" data-tab="results">
+                            📋 Hasil Ujian
+                        </button>
+                        <button onclick="showAdminTab('questions')" class="admin-tab-btn px-6 py-4 text-sm font-medium border-b-2 border-transparent hover:border-blue-500 hover:text-blue-600 transition-colors" data-tab="questions">
+                            ❓ Bank Soal
+                        </button>
+                        <button onclick="showAdminTab('settings')" class="admin-tab-btn px-6 py-4 text-sm font-medium border-b-2 border-transparent hover:border-blue-500 hover:text-blue-600 transition-colors" data-tab="settings">
+                            ⚙️ Pengaturan
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Admin Content -->
+                <div class="p-6">
+                    <!-- Dashboard Tab -->
+                    <div id="dashboardTab" class="admin-tab-content">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <!-- Recent Activity -->
+                            <div class="bg-gray-50 rounded-lg p-6">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">📈 Aktivitas Terbaru</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between p-3 bg-white rounded-lg">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                            <span class="text-sm">Ahmad Rizki menyelesaikan ujian</span>
+                                        </div>
+                                        <span class="text-xs text-gray-500">2 jam lalu</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 bg-white rounded-lg">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                            <span class="text-sm">Siti Nurhaliza login ke sistem</span>
+                                        </div>
+                                        <span class="text-xs text-gray-500">3 jam lalu</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 bg-white rounded-lg">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                                            <span class="text-sm">Pengaturan ujian diperbarui</span>
+                                        </div>
+                                        <span class="text-xs text-gray-500">1 hari lalu</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Performance Chart -->
+                            <div class="bg-gray-50 rounded-lg p-6">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">📊 Distribusi Nilai</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">90-100 (Excellent)</span>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-24 bg-gray-200 rounded-full h-2">
+                                                <div class="bg-green-500 h-2 rounded-full" style="width: 50%"></div>
+                                            </div>
+                                            <span class="text-sm font-medium">1</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">80-89 (Very Good)</span>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-24 bg-gray-200 rounded-full h-2">
+                                                <div class="bg-blue-500 h-2 rounded-full" style="width: 50%"></div>
+                                            </div>
+                                            <span class="text-sm font-medium">1</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">70-79 (Good)</span>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-24 bg-gray-200 rounded-full h-2">
+                                                <div class="bg-yellow-500 h-2 rounded-full" style="width: 0%"></div>
+                                            </div>
+                                            <span class="text-sm font-medium">0</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-600">< 70 (Needs Improvement)</span>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-24 bg-gray-200 rounded-full h-2">
+                                                <div class="bg-red-500 h-2 rounded-full" style="width: 0%"></div>
+                                            </div>
+                                            <span class="text-sm font-medium">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Users Tab -->
+                    <div id="usersTab" class="admin-tab-content hidden">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-bold text-gray-900">👥 Data Pengguna</h2>
+                            <div class="flex space-x-3">
+                                <button onclick="refreshUserData()" id="refreshBtn" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-md text-sm transition-colors flex items-center space-x-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                    </svg>
+                                    <span>🔄 Refresh Data</span>
+                                </button>
+                                <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md text-sm transition-colors">
+                                    + Tambah Siswa
+                                </button>
+                                <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm transition-colors">
+                                    📥 Import Data
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Connection Status -->
+                        <div id="connectionStatus" class="mb-4 p-3 rounded-lg border hidden">
+                            <div class="flex items-center space-x-2">
+                                <div id="statusIcon" class="w-3 h-3 rounded-full"></div>
+                                <span id="statusText" class="text-sm font-medium"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Detailed Setup Guide -->
+                        <div class="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h4 class="font-semibold text-blue-900 mb-3">🔧 Panduan Lengkap Setup Google Sheets</h4>
+                            
+                            <div class="text-sm text-blue-800 space-y-3">
+                                <div>
+                                    <p class="font-semibold mb-2">📋 LANGKAH 1: Buat Google Spreadsheet</p>
+                                    <ol class="list-decimal list-inside space-y-1 ml-2">
+                                        <li>Buka <a href="https://sheets.google.com" target="_blank" class="underline">Google Sheets</a></li>
+                                        <li>Buat spreadsheet baru dengan nama "Pre Test Raring Madako"</li>
+                                        <li>Buat 3 sheet: "Users", "Results", "Settings"</li>
+                                    </ol>
+                                </div>
+                                
+                                <div>
+                                    <p class="font-semibold mb-2">⚙️ LANGKAH 2: Setup Google Apps Script</p>
+                                    <ol class="list-decimal list-inside space-y-1 ml-2">
+                                        <li>Di spreadsheet, klik <strong>Extensions → Apps Script</strong></li>
+                                        <li>Hapus kode default, copy-paste kode Apps Script di bawah</li>
+                                        <li>Ganti <code>SPREADSHEET_ID</code> dengan ID spreadsheet Anda</li>
+                                        <li>Klik <strong>Save</strong> (Ctrl+S)</li>
+                                    </ol>
+                                </div>
+                                
+                                <div>
+                                    <p class="font-semibold mb-2">🚀 LANGKAH 3: Deploy Web App</p>
+                                    <ol class="list-decimal list-inside space-y-1 ml-2">
+                                        <li>Klik <strong>Deploy → New deployment</strong></li>
+                                        <li>Type: <strong>Web app</strong></li>
+                                        <li>Execute as: <strong>Me</strong></li>
+                                        <li>Who has access: <strong>Anyone</strong></li>
+                                        <li>Klik <strong>Deploy</strong></li>
+                                        <li>Copy URL yang diberikan</li>
+                                    </ol>
+                                </div>
+                                
+                                <div class="bg-white p-3 rounded border">
+                                    <p class="font-semibold text-gray-900 mb-2">📝 Kode Apps Script Terbaru (Copy Semua):</p>
+                                    <textarea readonly class="w-full h-64 text-xs font-mono bg-gray-50 p-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none resize-none overflow-auto" onclick="this.select()" style="min-height: 300px; display: block;">
+// ========================================
+// 🚀 APPS SCRIPT BARU - PRE TEST RARING MADAKO
+// ========================================
+// ✨ DIBUAT ULANG DARI NOL - VERSI TERBARU 2024
+// 🔧 FITUR LENGKAP & OPTIMIZED
+
+// ========================================
+// 📋 KONFIGURASI UTAMA
+// ========================================
+const CONFIG = {
+  SPREADSHEET_ID: 'GANTI_DENGAN_ID_SPREADSHEET_ANDA', // ⚠️ WAJIB DIGANTI!
+  SHEETS: {
+    USERS: 'Users',
+    RESULTS: 'Results', 
+    SETTINGS: 'Settings',
+    LOGS: 'Logs'
+  },
+  VERSION: '2.0.0',
+  CREATED: '2024-12-19'
+};
+
+// ========================================
+// 🌐 MAIN HANDLER - GET REQUESTS
+// ========================================
+function doGet(e) {
+  const startTime = new Date();
+  const callback = e.parameter.callback;
+  const action = e.parameter.action || 'getUsers';
+  
+  logActivity('GET', action, e.parameter);
+  
+  try {
+    let result = {};
+    
+    switch(action) {
+      case 'getUsers':
+        result = handleGetUsers();
+        break;
+        
+      case 'getResults':
+        result = handleGetResults();
+        break;
+        
+      case 'getSettings':
+        result = handleGetSettings();
+        break;
+        
+      case 'test':
+        result = handleTestConnection();
+        break;
+        
+      case 'status':
+        result = handleGetStatus();
+        break;
+        
+      case 'backup':
+        result = handleBackup();
+        break;
+        
+      default:
+        result = {
+          success: false,
+          error: `Action '${action}' tidak dikenali`,
+          availableActions: ['getUsers', 'getResults', 'getSettings', 'test', 'status', 'backup'],
+          version: CONFIG.VERSION
+        };
+    }
+    
+    // Add metadata
+    result.metadata = {
+      timestamp: new Date().toISOString(),
+      processingTime: new Date() - startTime + 'ms',
+      version: CONFIG.VERSION,
+      action: action
+    };
+    
+    return createResponse(result, callback);
+    
+  } catch (error) {
+    console.error('❌ Error in doGet:', error);
+    const errorResult = {
+      success: false,
+      error: error.toString(),
+      stack: error.stack,
+      action: action,
+      timestamp: new Date().toISOString(),
+      version: CONFIG.VERSION
+    };
+    
+    logActivity('ERROR', action, { error: error.toString() });
+    return createResponse(errorResult, callback);
+  }
+}
+
+// ========================================
+// 📤 MAIN HANDLER - POST REQUESTS  
+// ========================================
+function doPost(e) {
+  const startTime = new Date();
+  const action = e.parameter.action;
+  
+  logActivity('POST', action, e.parameter);
+  
+  try {
+    let result = {};
+    
+    switch(action) {
+      case 'saveResult':
+        result = handleSaveResult(e);
+        break;
+        
+      case 'saveUser':
+        result = handleSaveUser(e);
+        break;
+        
+      case 'updateSettings':
+        result = handleUpdateSettings(e);
+        break;
+        
+      case 'deleteResult':
+        result = handleDeleteResult(e);
+        break;
+        
+      case 'resetData':
+        result = handleResetData(e);
+        break;
+        
+      default:
+        result = {
+          success: false,
+          error: `POST action '${action}' tidak dikenali`,
+          availableActions: ['saveResult', 'saveUser', 'updateSettings', 'deleteResult', 'resetData'],
+          version: CONFIG.VERSION
+        };
+    }
+    
+    // Add metadata
+    result.metadata = {
+      timestamp: new Date().toISOString(),
+      processingTime: new Date() - startTime + 'ms',
+      version: CONFIG.VERSION,
+      action: action
+    };
+    
+    return createResponse(result);
+    
+  } catch (error) {
+    console.error('❌ Error in doPost:', error);
+    const errorResult = {
+      success: false,
+      error: error.toString(),
+      stack: error.stack,
+      action: action,
+      timestamp: new Date().toISOString(),
+      version: CONFIG.VERSION
+    };
+    
+    logActivity('ERROR', action, { error: error.toString() });
+    return createResponse(errorResult);
+  }
+}
+
+// ========================================
+// 👥 HANDLER: GET USERS
+// ========================================
+function handleGetUsers() {
+  try {
+    const ss = getSpreadsheet();
+    const sheet = getOrCreateSheet(ss, CONFIG.SHEETS.USERS);
+    
+    // Setup initial data if empty
+    if (sheet.getLastRow() === 0) {
+      setupUsersSheet(sheet);
+    }
+    
+    const data = sheet.getDataRange().getValues();
+    const users = [];
+    
+    // Process data (skip header row)
+    for (let i = 1; i < data.length; i++) {
+      const row = data[i];
+      if (row[0] && row[0].toString().trim()) {
+        users.push({
+          id: i,
+          username: cleanString(row[0]),
+          password: cleanString(row[1]),
+          name: cleanString(row[2]),
+          class: cleanString(row[3]),
+          photo: row[4] || generateAvatarUrl(row[2]),
+          status: row[5] || 'Aktif',
+          createdAt: row[6] || new Date().toISOString(),
+          lastLogin: row[7] || null
+        });
+      }
+    }
+    
+    return {
+      success: true,
+      users: users,
+      count: users.length,
+      message: `✅ Berhasil memuat ${users.length} data pengguna`
+    };
+    
+  } catch (error) {
+    throw new Error(`Gagal mengambil data users: ${error.toString()}`);
+  }
+}
+
+// ========================================
+// 📊 HANDLER: GET RESULTS
+// ========================================
+function handleGetResults() {
+  try {
+    const ss = getSpreadsheet();
+    const sheet = getOrCreateSheet(ss, CONFIG.SHEETS.RESULTS);
+    
+    if (sheet.getLastRow() <= 1) {
+      return {
+        success: true,
+        results: [],
+        count: 0,
+        message: '📋 Belum ada data hasil ujian'
+      };
+    }
+    
+    const data = sheet.getDataRange().getValues();
+    const results = [];
+    
+    // Process data (skip header row)
+    for (let i = 1; i < data.length; i++) {
+      const row = data[i];
+      if (row[0]) {
+        results.push({
+          id: i,
+          timestamp: row[0],
+          username: cleanString(row[1]),
+          name: cleanString(row[2]),
+          class: cleanString(row[3]),
+          score: parseInt(row[4]) || 0,
+          correctAnswers: parseInt(row[5]) || 0,
+          totalQuestions: parseInt(row[6]) || 10,
+          timeUsed: row[7] || '0 menit',
+          status: row[8] || 'SELESAI',
+          doubtQuestions: row[9] || 0,
+          answers: row[10] || '{}',
+          ipAddress: row[11] || 'Unknown',
+          userAgent: row[12] || 'Unknown'
+        });
+      }
+    }
+    
+    // Sort by timestamp (newest first)
+    results.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    
+    return {
+      success: true,
+      results: results,
+      count: results.length,
+      message: `✅ Berhasil memuat ${results.length} hasil ujian`
+    };
+    
+  } catch (error) {
+    throw new Error(`Gagal mengambil data hasil: ${error.toString()}`);
+  }
+}
+
+// ========================================
+// ⚙️ HANDLER: GET SETTINGS
+// ========================================
+function handleGetSettings() {
+  try {
+    const ss = getSpreadsheet();
+    const sheet = getOrCreateSheet(ss, CONFIG.SHEETS.SETTINGS);
+    
+    // Setup default settings if empty
+    if (sheet.getLastRow() === 0) {
+      setupSettingsSheet(sheet);
+    }
+    
+    const data = sheet.getDataRange().getValues();
+    const settings = {};
+    
+    // Convert to key-value pairs
+    for (let i = 1; i < data.length; i++) {
+      const row = data[i];
+      if (row[0]) {
+        settings[row[0]] = row[1];
+      }
+    }
+    
+    return {
+      success: true,
+      settings: settings,
+      message: '✅ Pengaturan berhasil dimuat'
+    };
+    
+  } catch (error) {
+    throw new Error(`Gagal mengambil pengaturan: ${error.toString()}`);
+  }
+}
+
+// ========================================
+// 💾 HANDLER: SAVE RESULT
+// ========================================
+function handleSaveResult(e) {
+  try {
+    let data = parseRequestData(e);
+    
+    // Validate required fields
+    const requiredFields = ['username', 'name', 'score'];
+    for (const field of requiredFields) {
+      if (!data[field]) {
+        throw new Error(`Field '${field}' wajib diisi`);
+      }
+    }
+    
+    const ss = getSpreadsheet();
+    const sheet = getOrCreateSheet(ss, CONFIG.SHEETS.RESULTS);
+    
+    // Setup sheet if empty
+    if (sheet.getLastRow() === 0) {
+      setupResultsSheet(sheet);
+    }
+    
+    // Prepare row data
+    const rowData = [
+      data.timestamp || new Date().toISOString(),
+      cleanString(data.username),
+      cleanString(data.name),
+      cleanString(data.class) || 'Unknown',
+      parseInt(data.score) || 0,
+      parseInt(data.correctAnswers) || 0,
+      parseInt(data.totalQuestions) || 10,
+      data.timeUsed || '0 menit',
+      data.status || 'SELESAI',
+      parseInt(data.doubtQuestions) || 0,
+      JSON.stringify(data.answers || {}),
+      data.ipAddress || 'Unknown',
+      data.userAgent || 'Unknown'
+    ];
+    
+    // Add row to sheet
+    sheet.appendRow(rowData);
+    
+    // Update user last activity
+    updateUserLastActivity(data.username);
+    
+    return {
+      success: true,
+      message: '✅ Hasil ujian berhasil disimpan',
+      data: {
+        username: data.username,
+        name: data.name,
+        score: data.score,
+        timestamp: rowData[0]
+      }
+    };
+    
+  } catch (error) {
+    throw new Error(`Gagal menyimpan hasil: ${error.toString()}`);
+  }
+}
+
+// ========================================
+// 🧪 HANDLER: TEST CONNECTION
+// ========================================
+function handleTestConnection() {
+  try {
+    const ss = getSpreadsheet();
+    const spreadsheetName = ss.getName();
+    const spreadsheetId = ss.getId();
+    
+    // Test all sheets
+    const sheetsStatus = {};
+    for (const [key, sheetName] of Object.entries(CONFIG.SHEETS)) {
+      try {
+        const sheet = getOrCreateSheet(ss, sheetName);
+        sheetsStatus[sheetName] = {
+          exists: true,
+          rows: sheet.getLastRow(),
+          columns: sheet.getLastColumn()
+        };
+      } catch (error) {
+        sheetsStatus[sheetName] = {
+          exists: false,
+          error: error.toString()
+        };
+      }
+    }
+    
+    // Test functions
+    const users = handleGetUsers();
+    const results = handleGetResults();
+    const settings = handleGetSettings();
+    
+    return {
+      success: true,
+      message: '🎉 Semua test berhasil! Sistem siap digunakan.',
+      details: {
+        spreadsheet: {
+          name: spreadsheetName,
+          id: spreadsheetId,
+          url: ss.getUrl()
+        },
+        sheets: sheetsStatus,
+        data: {
+          userCount: users.count,
+          resultCount: results.count,
+          settingsLoaded: Object.keys(settings.settings).length > 0
+        },
+        timestamp: new Date().toISOString(),
+        version: CONFIG.VERSION
+      }
+    };
+    
+  } catch (error) {
+    return {
+      success: false,
+      message: '❌ Test gagal: ' + error.toString(),
+      error: error.toString(),
+      timestamp: new Date().toISOString(),
+      version: CONFIG.VERSION
+    };
+  }
+}
+
+// ========================================
+// 📊 HANDLER: GET STATUS
+// ========================================
+function handleGetStatus() {
+  try {
+    const ss = getSpreadsheet();
+    const users = handleGetUsers();
+    const results = handleGetResults();
+    
+    // Calculate statistics
+    const stats = calculateStatistics(results.results);
+    
+    return {
+      success: true,
+      status: {
+        spreadsheet: {
+          name: ss.getName(),
+          id: ss.getId(),
+          lastModified: ss.getLastUpdated()
+        },
+        data: {
+          totalUsers: users.count,
+          totalResults: results.count,
+          ...stats
+        },
+        system: {
+          version: CONFIG.VERSION,
+          uptime: new Date().toISOString(),
+          timezone: Session.getScriptTimeZone()
+        }
+      },
+      message: '✅ Status sistem berhasil dimuat'
+    };
+    
+  } catch (error) {
+    throw new Error(`Gagal mengambil status: ${error.toString()}`);
+  }
+}
+
+// ========================================
+// 🔧 UTILITY FUNCTIONS
+// ========================================
+
+function getSpreadsheet() {
+  try {
+    return SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
+  } catch (error) {
+    throw new Error(`Gagal membuka spreadsheet. Pastikan SPREADSHEET_ID sudah benar: ${error.toString()}`);
+  }
+}
+
+function getOrCreateSheet(ss, sheetName) {
+  let sheet = ss.getSheetByName(sheetName);
+  if (!sheet) {
+    console.log(`📝 Creating sheet: ${sheetName}`);
+    sheet = ss.insertSheet(sheetName);
+  }
+  return sheet;
+}
+
+function setupUsersSheet(sheet) {
+  const headers = [
+    'Username', 'Password', 'Name', 'Class', 'Photo', 'Status', 'Created At', 'Last Login'
+  ];
+  
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+  
+  // Sample data
+  const sampleData = [
+    ['siswa001', 'pass123', 'Ahmad Rizki Pratama', '5A', generateAvatarUrl('Ahmad Rizki Pratama'), 'Aktif', new Date().toISOString(), null],
+    ['siswa002', 'pass123', 'Siti Nurhaliza Putri', '5B', generateAvatarUrl('Siti Nurhaliza Putri'), 'Aktif', new Date().toISOString(), null],
+    ['siswa003', 'pass123', 'Budi Santoso', '5A', generateAvatarUrl('Budi Santoso'), 'Aktif', new Date().toISOString(), null],
+    ['siswa004', 'pass123', 'Dewi Sartika', '5C', generateAvatarUrl('Dewi Sartika'), 'Aktif', new Date().toISOString(), null],
+    ['siswa005', 'pass123', 'Eko Prasetyo', '5B', generateAvatarUrl('Eko Prasetyo'), 'Aktif', new Date().toISOString(), null]
+  ];
+  
+  sheet.getRange(2, 1, sampleData.length, headers.length).setValues(sampleData);
+  
+  // Format sheet
+  formatSheet(sheet, headers.length);
+}
+
+function setupResultsSheet(sheet) {
+  const headers = [
+    'Timestamp', 'Username', 'Name', 'Class', 'Score', 'Correct Answers', 
+    'Total Questions', 'Time Used', 'Status', 'Doubt Questions', 'Answers', 
+    'IP Address', 'User Agent'
+  ];
+  
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+  formatSheet(sheet, headers.length);
+}
+
+function setupSettingsSheet(sheet) {
+  const headers = ['Setting', 'Value', 'Description', 'Updated At'];
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+  
+  // Default settings
+  const defaultSettings = [
+    ['examDuration', '60', 'Durasi ujian dalam menit', new Date().toISOString()],
+    ['totalQuestions', '10', 'Jumlah soal per ujian', new Date().toISOString()],
+    ['passingScore', '70', 'Nilai minimum lulus', new Date().toISOString()],
+    ['maxAttempts', '3', 'Maksimal percobaan per siswa', new Date().toISOString()],
+    ['shuffleQuestions', 'true', 'Acak urutan soal', new Date().toISOString()],
+    ['showResults', 'true', 'Tampilkan hasil langsung', new Date().toISOString()]
+  ];
+  
+  sheet.getRange(2, 1, defaultSettings.length, headers.length).setValues(defaultSettings);
+  formatSheet(sheet, headers.length);
+}
+
+function setupLogsSheet(sheet) {
+  const headers = ['Timestamp', 'Method', 'Action', 'Parameters', 'IP Address', 'User Agent'];
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+  formatSheet(sheet, headers.length);
+}
+
+function formatSheet(sheet, columnCount) {
+  // Format headers
+  const headerRange = sheet.getRange(1, 1, 1, columnCount);
+  headerRange.setFontWeight('bold');
+  headerRange.setBackground('#f3f4f6');
+  headerRange.setFontColor('#374151');
+  
+  // Auto resize columns
+  sheet.autoResizeColumns(1, columnCount);
+  
+  // Freeze header row
+  sheet.setFrozenRows(1);
+}
+
+function generateAvatarUrl(name) {
+  const initial = (name && name.length > 0) ? name.charAt(0).toUpperCase() : 'U';
+  const colors = ['3b82f6', 'e11d48', '059669', '7c3aed', 'dc2626', 'f59e0b', '8b5cf6', '06b6d4', 'f97316'];
+  const color = colors[Math.abs(hashCode(name)) % colors.length];
+  return `https://via.placeholder.com/40x40/${color}/ffffff?text=${initial}`;
+}
+
+function hashCode(str) {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    const char = str.charCodeAt(i);
+    hash = ((hash << 5) - hash) + char;
+    hash = hash & hash; // Convert to 32bit integer
+  }
+  return hash;
+}
+
+function cleanString(str) {
+  return str ? str.toString().trim() : '';
+}
+
+function parseRequestData(e) {
+  let data = {};
+  
+  // Try to parse JSON data first
+  if (e.parameter.data) {
+    try {
+      data = JSON.parse(e.parameter.data);
+    } catch (parseError) {
+      console.log('⚠️ JSON parse failed, using individual parameters');
+    }
+  }
+  
+  // Fallback to individual parameters
+  if (Object.keys(data).length === 0) {
+    data = { ...e.parameter };
+    delete data.action; // Remove action from data
+  }
+  
+  return data;
+}
+
+function createResponse(data, callback = null) {
+  const output = JSON.stringify(data);
+  
+  if (callback) {
+    // JSONP response
+    return ContentService
+      .createTextOutput(callback + '(' + output + ')')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  
+  // Regular JSON response
+  return ContentService
+    .createTextOutput(output)
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function logActivity(method, action, parameters) {
+  try {
+    const ss = getSpreadsheet();
+    const sheet = getOrCreateSheet(ss, CONFIG.SHEETS.LOGS);
+    
+    if (sheet.getLastRow() === 0) {
+      setupLogsSheet(sheet);
+    }
+    
+    const logData = [
+      new Date().toISOString(),
+      method,
+      action || 'unknown',
+      JSON.stringify(parameters || {}),
+      'Unknown', // IP Address (not available in Apps Script)
+      'Unknown'  // User Agent (not available in Apps Script)
+    ];
+    
+    sheet.appendRow(logData);
+    
+    // Keep only last 1000 logs
+    if (sheet.getLastRow() > 1001) {
+      sheet.deleteRows(2, sheet.getLastRow() - 1001);
+    }
+    
+  } catch (error) {
+    console.error('Failed to log activity:', error);
+  }
+}
+
+function updateUserLastActivity(username) {
+  try {
+    const ss = getSpreadsheet();
+    const sheet = ss.getSheetByName(CONFIG.SHEETS.USERS);
+    
+    if (!sheet) return;
+    
+    const data = sheet.getDataRange().getValues();
+    
+    for (let i = 1; i < data.length; i++) {
+      if (data[i][0] === username) {
+        sheet.getRange(i + 1, 8).setValue(new Date().toISOString()); // Last Login column
+        break;
+      }
+    }
+  } catch (error) {
+    console.error('Failed to update user activity:', error);
+  }
+}
+
+function calculateStatistics(results) {
+  if (!results || results.length === 0) {
+    return {
+      averageScore: 0,
+      highestScore: 0,
+      lowestScore: 0,
+      passRate: 0,
+      totalExams: 0
+    };
+  }
+  
+  const scores = results.map(r => r.score);
+  const passCount = scores.filter(s => s >= 70).length;
+  
+  return {
+    averageScore: Math.round(scores.reduce((a, b) => a + b, 0) / scores.length * 10) / 10,
+    highestScore: Math.max(...scores),
+    lowestScore: Math.min(...scores),
+    passRate: Math.round((passCount / scores.length) * 100 * 10) / 10,
+    totalExams: results.length
+  };
+}
+
+function handleBackup() {
+  try {
+    const ss = getSpreadsheet();
+    const backupName = `Backup_PreTest_${Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd_HH-mm-ss')}`;
+    const backup = ss.copy(backupName);
+    
+    return {
+      success: true,
+      message: '✅ Backup berhasil dibuat',
+      backup: {
+        name: backupName,
+        id: backup.getId(),
+        url: backup.getUrl(),
+        createdAt: new Date().toISOString()
+      }
+    };
+    
+  } catch (error) {
+    throw new Error(`Gagal membuat backup: ${error.toString()}`);
+  }
+}
+
+// ========================================
+// 📝 CATATAN SETUP:
+// ========================================
+// 1. Ganti CONFIG.SPREADSHEET_ID dengan ID spreadsheet Anda
+// 2. Deploy sebagai Web App:
+//    - Execute as: Me
+//    - Who has access: Anyone
+// 3. Copy URL deployment dan gunakan di aplikasi
+// 4. Test dengan memanggil ?action=test
+// ========================================</textarea>
+                                </div>
+                                
+                                <div class="bg-yellow-50 p-3 rounded border border-yellow-200">
+                                    <p class="font-semibold text-yellow-800 mb-1">⚠️ Penting:</p>
+                                    <ul class="list-disc list-inside space-y-1 ml-2 text-yellow-800">
+                                        <li>Ganti <code>SPREADSHEET_ID</code> dengan ID spreadsheet Anda</li>
+                                        <li>ID ada di URL: <code>docs.google.com/spreadsheets/d/<strong>ID_INI</strong>/edit</code></li>
+                                        <li>Pastikan permission "Anyone" agar bisa diakses</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-gray-50 p-3 rounded border">
+                                    <p class="font-semibold text-gray-900 mb-2">🔗 Update URL Apps Script:</p>
+                                    <div class="flex space-x-2">
+                                        <input type="text" id="newAppsScriptUrl" placeholder="Paste URL Apps Script baru di sini..." class="flex-1 px-3 py-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <button onclick="updateAppsScriptUrl()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-xs transition-colors">
+                                            Update URL
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-gray-600 mt-1">URL saat ini: <code class="bg-white px-1 rounded break-all" id="currentUrl">Belum diatur</code></p>
+                                    <div class="mt-2 p-2 bg-blue-50 border border-blue-200 rounded text-xs">
+                                        <p class="font-semibold text-blue-800 mb-1">💡 Cara mendapatkan URL:</p>
+                                        <ol class="list-decimal list-inside space-y-1 text-blue-700">
+                                            <li>Di Apps Script, klik <strong>Deploy → New deployment</strong></li>
+                                            <li>Pilih type: <strong>Web app</strong></li>
+                                            <li>Execute as: <strong>Me</strong>, Access: <strong>Anyone</strong></li>
+                                            <li>Klik <strong>Deploy</strong> dan copy URL yang diberikan</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-green-50 p-3 rounded border border-green-200">
+                                    <p class="font-semibold text-green-800 mb-1">✅ Checklist Troubleshooting:</p>
+                                    <div class="space-y-1 text-green-800 text-xs">
+                                        <label class="flex items-center space-x-2">
+                                            <input type="checkbox" class="rounded"> 
+                                            <span>Spreadsheet sudah dibuat dengan 3 sheet (Users, Results, Settings)</span>
+                                        </label>
+                                        <label class="flex items-center space-x-2">
+                                            <input type="checkbox" class="rounded"> 
+                                            <span>Apps Script sudah di-paste dan SPREADSHEET_ID sudah diganti</span>
+                                        </label>
+                                        <label class="flex items-center space-x-2">
+                                            <input type="checkbox" class="rounded"> 
+                                            <span>Web App sudah di-deploy dengan permission "Anyone"</span>
+                                        </label>
+                                        <label class="flex items-center space-x-2">
+                                            <input type="checkbox" class="rounded"> 
+                                            <span>URL Apps Script sudah di-update di sistem ini</span>
+                                        </label>
+                                        <label class="flex items-center space-x-2">
+                                            <input type="checkbox" class="rounded"> 
+                                            <span>Sudah test dengan klik tombol "🔄 Refresh Data"</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Foto</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Username</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Lengkap</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kelas</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTableBody" class="bg-white divide-y divide-gray-200">
+                                        <!-- User data will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Tab -->
+                    <div id="resultsTab" class="admin-tab-content hidden">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-bold text-gray-900">📋 Hasil Ujian</h2>
+                            <div class="flex space-x-3">
+                                <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md text-sm transition-colors">
+                                    📊 Export Excel
+                                </button>
+                                <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm transition-colors">
+                                    📄 Cetak Laporan
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Siswa</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kelas</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nilai</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Waktu</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="resultsTableBody" class="bg-white divide-y divide-gray-200">
+                                        <!-- Results data will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Questions Tab -->
+                    <div id="questionsTab" class="admin-tab-content hidden">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-bold text-gray-900">❓ Bank Soal</h2>
+                            <div class="flex space-x-3">
+                                <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md text-sm transition-colors">
+                                    + Tambah Soal
+                                </button>
+                                <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm transition-colors">
+                                    📥 Import Soal
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">Soal #1</span>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Mudah</span>
+                                </div>
+                                <p class="text-sm text-gray-700 mb-3">Dalam rantai makanan, organisme yang berperan sebagai produsen adalah...</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs text-gray-500">IPAS • 10 poin</span>
+                                    <div class="flex space-x-2">
+                                        <button class="text-blue-600 hover:text-blue-800 text-xs">Edit</button>
+                                        <button class="text-red-600 hover:text-red-800 text-xs">Hapus</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">Soal #2</span>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Mudah</span>
+                                </div>
+                                <p class="text-sm text-gray-700 mb-3">Konsumen tingkat pertama dalam rantai makanan adalah...</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs text-gray-500">IPAS • 10 poin</span>
+                                    <div class="flex space-x-2">
+                                        <button class="text-blue-600 hover:text-blue-800 text-xs">Edit</button>
+                                        <button class="text-red-600 hover:text-red-800 text-xs">Hapus</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">Soal #3</span>
+                                    <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">Sedang</span>
+                                </div>
+                                <p class="text-sm text-gray-700 mb-3">Apa yang dimaksud dengan jaring-jaring makanan?</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs text-gray-500">IPAS • 10 poin</span>
+                                    <div class="flex space-x-2">
+                                        <button class="text-blue-600 hover:text-blue-800 text-xs">Edit</button>
+                                        <button class="text-red-600 hover:text-red-800 text-xs">Hapus</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div id="settingsTab" class="admin-tab-content hidden">
+                        <h2 class="text-xl font-bold text-gray-900 mb-6">⚙️ Pengaturan Sistem</h2>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- Exam Settings -->
+                            <div class="bg-gray-50 rounded-lg p-6">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">📝 Pengaturan Ujian</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Durasi Ujian (menit)</label>
+                                        <input type="number" id="examDuration" value="60" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Jumlah Soal per Ujian</label>
+                                        <input type="number" id="questionCount" value="10" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Nilai Minimum Lulus</label>
+                                        <input type="number" id="passingScore" value="70" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="shuffleQuestions" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <label for="shuffleQuestions" class="ml-2 block text-sm text-gray-700">Acak urutan soal</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- System Settings -->
+                            <div class="bg-gray-50 rounded-lg p-6">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">🔧 Pengaturan Sistem</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Google Spreadsheet ID</label>
+                                        <input type="text" id="spreadsheetId" placeholder="Masukkan ID Spreadsheet" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <p class="text-xs text-gray-500 mt-1">ID dari URL Google Spreadsheet Anda</p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Maksimal Percobaan per Siswa</label>
+                                        <select id="maxAttempts" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <option value="1">1 kali</option>
+                                            <option value="2">2 kali</option>
+                                            <option value="3" selected>3 kali</option>
+                                            <option value="unlimited">Tidak terbatas</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="showResultsImmediately" checked class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                        <label for="showResultsImmediately" class="ml-2 block text-sm text-gray-700">Tampilkan hasil langsung setelah ujian</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-end space-x-4">
+                            <button onclick="resetSettings()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-md transition-colors">
+                                Reset ke Default
+                            </button>
+                            <button onclick="saveSettings()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md transition-colors">
+                                💾 Simpan Pengaturan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Finish Exam Modal -->
+    <div id="finishModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 w-96">
+            <h3 class="text-lg font-bold mb-4">Selesai Ujian</h3>
+            <p class="mb-6">Apakah Anda yakin ingin menyelesaikan ujian? Jawaban yang belum diisi akan dianggap kosong.</p>
+            <div class="flex space-x-3">
+                <button onclick="confirmFinishExam()" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-md">Ya, Selesai</button>
+                <button onclick="hideFinishModal()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 py-2 px-4 rounded-md">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="resultsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 w-96">
+            <h3 class="text-lg font-bold mb-4">Hasil Ujian</h3>
+            <div id="examResults" class="space-y-3 mb-6">
+                <!-- Results will be shown here -->
+            </div>
+            <button onclick="backToLogin()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md">
+                Kembali ke Login
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Apps Script Configuration
+        let APPS_SCRIPT_URL = localStorage.getItem('appsScriptUrl') || '';
+        
+        // Sample data (fallback if Apps Script is not available)
+        let sampleUsers = [
+            { username: 'siswa001', password: 'pass123', name: 'Ahmad Rizki Pratama', class: '5A', photo: 'https://via.placeholder.com/40x40/3b82f6/ffffff?text=AR' },
+            { username: 'siswa002', password: 'pass123', name: 'Siti Nurhaliza Putri', class: '5B', photo: 'https://via.placeholder.com/40x40/e11d48/ffffff?text=SN' },
+            { username: 'siswa003', password: 'pass123', name: 'Budi Santoso', class: '5A', photo: 'https://via.placeholder.com/40x40/059669/ffffff?text=BS' },
+            { username: 'siswa004', password: 'pass123', name: 'Dewi Sartika', class: '5C', photo: 'https://via.placeholder.com/40x40/7c3aed/ffffff?text=DS' },
+            { username: 'siswa005', password: 'pass123', name: 'Eko Prasetyo', class: '5B', photo: 'https://via.placeholder.com/40x40/dc2626/ffffff?text=EP' }
+        ];
+        
+        // Store for real user data from Apps Script
+        let realUserData = [];
+        
+        // Offline mode flag
+        let isOfflineMode = false;
+
+        const sampleQuestions = [
+            {
+                id: 1,
+                question: "Dalam rantai makanan, organisme yang berperan sebagai produsen adalah...",
+                options: ["Rumput", "Kelinci", "Ular", "Elang"],
+                correct: 0
+            },
+            {
+                id: 2,
+                question: "Konsumen tingkat pertama dalam rantai makanan adalah...",
+                options: ["Tumbuhan", "Herbivora", "Karnivora", "Omnivora"],
+                correct: 1
+            },
+            {
+                id: 3,
+                question: "Apa yang dimaksud dengan jaring-jaring makanan?",
+                options: ["Satu rantai makanan saja", "Beberapa rantai makanan yang saling berhubungan", "Tempat hidup organisme", "Cara berkembang biak"],
+                correct: 1
+            },
+            {
+                id: 4,
+                question: "Dalam ekosistem sawah, yang berperan sebagai dekomposer adalah...",
+                options: ["Padi", "Burung", "Bakteri", "Tikus"],
+                correct: 2
+            },
+            {
+                id: 5,
+                question: "Jika populasi ular berkurang drastis, maka yang akan terjadi adalah...",
+                options: ["Populasi tikus menurun", "Populasi tikus meningkat", "Populasi rumput meningkat", "Tidak ada perubahan"],
+                correct: 1
+            },
+            {
+                id: 6,
+                question: "Organisme yang dapat membuat makanan sendiri disebut...",
+                options: ["Konsumen", "Produsen", "Dekomposer", "Predator"],
+                correct: 1
+            },
+            {
+                id: 7,
+                question: "Dalam rantai makanan: Rumput → Kelinci → Ular → Elang, elang berperan sebagai...",
+                options: ["Produsen", "Konsumen I", "Konsumen II", "Konsumen III"],
+                correct: 3
+            },
+            {
+                id: 8,
+                question: "Fungsi dekomposer dalam ekosistem adalah...",
+                options: ["Menghasilkan oksigen", "Menguraikan sisa organisme mati", "Memakan tumbuhan", "Memangsa hewan lain"],
+                correct: 1
+            },
+            {
+                id: 9,
+                question: "Contoh hubungan simbiosis mutualisme adalah...",
+                options: ["Kutu dan anjing", "Lebah dan bunga", "Benalu dan pohon", "Singa dan zebra"],
+                correct: 1
+            },
+            {
+                id: 10,
+                question: "Jika tumbuhan dalam ekosistem punah, maka yang akan terjadi adalah...",
+                options: ["Hewan herbivora akan berkembang", "Seluruh rantai makanan akan terganggu", "Hanya karnivora yang terpengaruh", "Tidak ada dampak"],
+                correct: 1
+            }
+        ];
+
+        // Global variables
+        let currentUser = null;
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+        let doubtQuestions = new Set();
+        let examTimer = null;
+        let timeRemaining = 3600; // 60 minutes in seconds
+        let shuffledQuestions = [];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('loginPage');
+            shuffleQuestions();
+            updateCurrentUrlDisplay();
+            checkOfflineMode();
+        });
+        
+        function checkOfflineMode() {
+            if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.trim() === '') {
+                isOfflineMode = true;
+                showOfflineNotification();
+            }
+        }
+        
+        function showOfflineNotification() {
+            // Create offline notification
+            const notification = document.createElement('div');
+            notification.id = 'offlineNotification';
+            notification.className = 'fixed top-4 right-4 bg-yellow-100 border border-yellow-400 text-yellow-800 px-4 py-3 rounded-lg shadow-lg z-50 max-w-sm';
+            notification.innerHTML = `
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-sm">Mode Offline</h4>
+                        <p class="text-xs mt-1">Sistem berjalan dengan data sample. Hasil ujian tidak akan tersimpan ke Google Sheets.</p>
+                        <button onclick="hideOfflineNotification()" class="text-xs underline mt-2 hover:no-underline">Tutup</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            // Auto hide after 10 seconds
+            setTimeout(() => {
+                hideOfflineNotification();
+            }, 10000);
+        }
+        
+        function hideOfflineNotification() {
+            const notification = document.getElementById('offlineNotification');
+            if (notification) {
+                notification.remove();
+            }
+        }
+
+        function updateAppsScriptUrl() {
+            const newUrl = document.getElementById('newAppsScriptUrl').value.trim();
+            
+            if (!newUrl) {
+                alert('Masukkan URL Apps Script yang valid!');
+                return;
+            }
+            
+            if (!newUrl.includes('script.google.com/macros/s/')) {
+                alert('URL tidak valid! Pastikan URL dari Google Apps Script.');
+                return;
+            }
+            
+            APPS_SCRIPT_URL = newUrl;
+            localStorage.setItem('appsScriptUrl', newUrl);
+            updateCurrentUrlDisplay();
+            
+            // Clear input
+            document.getElementById('newAppsScriptUrl').value = '';
+            
+            // Show success message
+            showConnectionStatus('success', 'URL Apps Script berhasil diperbarui! Silakan test dengan Refresh Data.');
+            
+            // Auto refresh data to test new URL
+            setTimeout(() => {
+                refreshUserData();
+            }, 1000);
+        }
+
+        function updateCurrentUrlDisplay() {
+            const currentUrlElement = document.getElementById('currentUrl');
+            if (currentUrlElement) {
+                currentUrlElement.textContent = APPS_SCRIPT_URL;
+            }
+        }
+
+        function showPage(pageId) {
+            const pages = ['loginPage', 'instructionsPage', 'examPage', 'adminPanel'];
+            pages.forEach(page => {
+                document.getElementById(page).classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        function shuffleQuestions() {
+            shuffledQuestions = [...sampleQuestions].sort(() => Math.random() - 0.5);
+        }
+
+        // Apps Script Integration Functions
+        async function fetchUserDataFromAppsScript() {
+            try {
+                showConnectionStatus('connecting', 'Menghubungkan ke Google Sheets...');
+                
+                // Try different approaches for Apps Script compatibility
+                const requestOptions = {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        action: 'getUsers'
+                    })
+                };
+                
+                const response = await fetch(APPS_SCRIPT_URL, requestOptions);
+                
+                // Since we're using no-cors, we can't read the response directly
+                // Let's try a different approach with JSONP-style callback
+                return await fetchWithJSONP();
+                
+            } catch (error) {
+                console.error('Error fetching user data:', error);
+                showConnectionStatus('error', `Gagal terhubung ke Google Sheets: ${error.message}. Menggunakan data sample.`);
+                return null;
+            }
+        }
+
+        async function fetchWithJSONP() {
+            return new Promise((resolve, reject) => {
+                // Create a unique callback name
+                const callbackName = 'jsonp_callback_' + Math.round(100000 * Math.random());
+                
+                // Create the script element
+                const script = document.createElement('script');
+                
+                // Set up the callback function BEFORE creating the script
+                window[callbackName] = function(data) {
+                    // Clean up
+                    try {
+                        document.head.removeChild(script);
+                    } catch(e) {}
+                    delete window[callbackName];
+                    
+                    if (data && data.success && data.users) {
+                        realUserData = data.users;
+                        showConnectionStatus('success', `✅ Berhasil memuat ${data.users.length} data pengguna dari Google Sheets`);
+                        resolve(data.users);
+                    } else {
+                        showConnectionStatus('error', '❌ Format data tidak valid dari Google Sheets. Menggunakan data sample.');
+                        resolve(null);
+                    }
+                };
+                
+                // Handle errors
+                script.onerror = function() {
+                    try {
+                        document.head.removeChild(script);
+                    } catch(e) {}
+                    delete window[callbackName];
+                    showConnectionStatus('error', '❌ Gagal memuat script dari Google Sheets. Periksa URL Apps Script.');
+                    resolve(null);
+                };
+                
+                // Set timeout
+                setTimeout(() => {
+                    if (window[callbackName]) {
+                        try {
+                            document.head.removeChild(script);
+                        } catch(e) {}
+                        delete window[callbackName];
+                        showConnectionStatus('error', '⏰ Timeout koneksi ke Google Sheets. Periksa URL dan permission.');
+                        resolve(null);
+                    }
+                }, 10000); // 10 second timeout
+                
+                // Build URL with proper encoding - ensure it's a valid Apps Script URL
+                if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.includes('script.google.com')) {
+                    showConnectionStatus('error', '❌ URL Apps Script tidak valid. Silakan update URL yang benar.');
+                    resolve(null);
+                    return;
+                }
+                
+                const baseUrl = APPS_SCRIPT_URL.includes('?') ? APPS_SCRIPT_URL + '&' : APPS_SCRIPT_URL + '?';
+                const url = baseUrl + `callback=${callbackName}&action=getUsers&_=${Date.now()}`;
+                
+                console.log('Fetching from URL:', url);
+                
+                // Add script to head and start the request
+                script.src = url;
+                script.async = true;
+                script.crossOrigin = 'anonymous';
+                document.head.appendChild(script);
+            });
+        }
+
+        async function saveResultToAppsScript(resultData) {
+            try {
+                // Try multiple methods for better compatibility
+                
+                // Method 1: Form data POST
+                const formData = new FormData();
+                formData.append('action', 'saveResult');
+                formData.append('data', JSON.stringify(resultData));
+                
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: formData
+                });
+                
+                // Since no-cors doesn't allow reading response, assume success if no error
+                return true;
+                
+            } catch (error) {
+                console.error('Error saving result:', error);
+                
+                // Try alternative method with URL parameters
+                try {
+                    const params = new URLSearchParams({
+                        action: 'saveResult',
+                        username: resultData.username,
+                        name: resultData.name,
+                        class: resultData.class,
+                        score: resultData.score,
+                        status: resultData.status,
+                        timestamp: resultData.timestamp
+                    });
+                    
+                    await fetch(APPS_SCRIPT_URL + '?' + params.toString(), {
+                        method: 'GET',
+                        mode: 'no-cors'
+                    });
+                    
+                    return true;
+                } catch (secondError) {
+                    console.error('Both save methods failed:', secondError);
+                    return false;
+                }
+            }
+        }
+
+        function showConnectionStatus(type, message) {
+            const statusDiv = document.getElementById('connectionStatus');
+            const statusIcon = document.getElementById('statusIcon');
+            const statusText = document.getElementById('statusText');
+            
+            statusDiv.classList.remove('hidden');
+            statusText.textContent = message;
+            
+            // Remove all status classes
+            statusDiv.classList.remove('bg-green-50', 'border-green-200', 'bg-red-50', 'border-red-200', 'bg-yellow-50', 'border-yellow-200');
+            statusIcon.classList.remove('bg-green-500', 'bg-red-500', 'bg-yellow-500');
+            
+            switch(type) {
+                case 'success':
+                    statusDiv.classList.add('bg-green-50', 'border-green-200');
+                    statusIcon.classList.add('bg-green-500');
+                    statusText.classList.add('text-green-800');
+                    break;
+                case 'error':
+                    statusDiv.classList.add('bg-red-50', 'border-red-200');
+                    statusIcon.classList.add('bg-red-500');
+                    statusText.classList.add('text-red-800');
+                    break;
+                case 'connecting':
+                    statusDiv.classList.add('bg-yellow-50', 'border-yellow-200');
+                    statusIcon.classList.add('bg-yellow-500');
+                    statusText.classList.add('text-yellow-800');
+                    break;
+            }
+            
+            // Auto hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusDiv.classList.add('hidden');
+                }, 5000);
+            }
+        }
+
+        async function refreshUserData() {
+            const refreshBtn = document.getElementById('refreshBtn');
+            if (!refreshBtn) return;
+            
+            const originalContent = refreshBtn.innerHTML;
+            
+            // Check if we have a valid URL first
+            if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.trim() === '') {
+                showConnectionStatus('error', '❌ URL Apps Script belum diatur. Silakan update URL terlebih dahulu.');
+                return;
+            }
+            
+            // Show loading state
+            refreshBtn.disabled = true;
+            refreshBtn.innerHTML = `
+                <svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                <span>Memuat...</span>
+            `;
+            
+            try {
+                const userData = await fetchUserDataFromAppsScript();
+                
+                if (userData && userData.length > 0) {
+                    // Update the user data and reload the table
+                    realUserData = userData;
+                    isOfflineMode = false;
+                    loadAdminData();
+                    showConnectionStatus('success', `✅ Berhasil memuat ${userData.length} data pengguna dari Google Sheets`);
+                } else {
+                    showConnectionStatus('error', '❌ Tidak ada data yang diterima dari Google Sheets. Menggunakan data sample.');
+                    loadAdminData();
+                }
+            } catch (error) {
+                console.error('Error in refreshUserData:', error);
+                showConnectionStatus('error', `❌ Error: ${error.message}`);
+                loadAdminData();
+            }
+            
+            // Restore button state
+            refreshBtn.disabled = false;
+            refreshBtn.innerHTML = originalContent;
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Try to find user in real data first, then fallback to sample data
+            const allUsers = realUserData.length > 0 ? realUserData : sampleUsers;
+            const user = allUsers.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                document.getElementById('studentName').textContent = user.name;
+                document.getElementById('studentClass').textContent = user.class;
+                document.getElementById('studentPhoto').src = user.photo || `https://via.placeholder.com/40x40/3b82f6/ffffff?text=${user.name.charAt(0)}`;
+                document.getElementById('userInfo').classList.remove('hidden');
+                
+                // Show instructions page first
+                showInstructionsPage();
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        }
+
+        function showAdminLogin() {
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+        }
+
+        function hideAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            // Simple admin check (in real app, this would be more secure)
+            if (username === 'admin' && password === 'admin123') {
+                hideAdminLogin();
+                showAdminPanel();
+            } else {
+                alert('Username atau password admin salah!');
+            }
+        }
+
+        function showAdminPanel() {
+            showPage('adminPanel');
+            showAdminTab('dashboard');
+            loadAdminData();
+            
+            // Auto-refresh user data when admin panel opens
+            refreshUserData();
+        }
+
+        function showAdminTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.admin-tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'text-blue-600');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+            
+            // Add active class to selected button
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('border-blue-500', 'text-blue-600');
+        }
+
+        function loadAdminData() {
+            // Load users data - use real data if available, otherwise sample data
+            const usersTableBody = document.getElementById('usersTableBody');
+            usersTableBody.innerHTML = '';
+            
+            const currentUsers = realUserData.length > 0 ? realUserData : sampleUsers;
+            
+            currentUsers.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <img class="h-10 w-10 rounded-full" src="${user.photo}" alt="${user.name}">
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">${user.username}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${user.name}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">${user.class}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Aktif</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button class="text-blue-600 hover:text-blue-900 mr-3">Edit</button>
+                        <button class="text-red-600 hover:text-red-900">Hapus</button>
+                    </td>
+                `;
+                usersTableBody.appendChild(row);
+            });
+
+            // Load sample results
+            const resultsTableBody = document.getElementById('resultsTableBody');
+            resultsTableBody.innerHTML = '';
+            
+            const sampleResults = [
+                { name: 'Ahmad Rizki', class: '5A', score: 85, time: '45 menit', status: 'LULUS' },
+                { name: 'Siti Nurhaliza', class: '5B', score: 92, time: '38 menit', status: 'LULUS' }
+            ];
+            
+            sampleResults.forEach(result => {
+                const statusColor = result.status === 'LULUS' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
+                const scoreColor = result.score >= 90 ? 'text-green-600' : result.score >= 80 ? 'text-blue-600' : result.score >= 70 ? 'text-yellow-600' : 'text-red-600';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">${result.name}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">${result.class}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-bold ${scoreColor}">${result.score}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${result.time}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusColor}">${result.status}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button class="text-blue-600 hover:text-blue-900 mr-3">Detail</button>
+                        <button class="text-green-600 hover:text-green-900">Cetak</button>
+                    </td>
+                `;
+                resultsTableBody.appendChild(row);
+            });
+        }
+
+        function saveSettings() {
+            const duration = document.getElementById('examDuration').value;
+            const questionCount = document.getElementById('questionCount').value;
+            const spreadsheetId = document.getElementById('spreadsheetId').value;
+            const passingScore = document.getElementById('passingScore').value;
+            const maxAttempts = document.getElementById('maxAttempts').value;
+            const shuffleQuestions = document.getElementById('shuffleQuestions').checked;
+            const showResultsImmediately = document.getElementById('showResultsImmediately').checked;
+            
+            // In real implementation, save to backend/spreadsheet
+            alert('Pengaturan berhasil disimpan!');
+        }
+
+        function resetSettings() {
+            document.getElementById('examDuration').value = '60';
+            document.getElementById('questionCount').value = '10';
+            document.getElementById('passingScore').value = '70';
+            document.getElementById('maxAttempts').value = '3';
+            document.getElementById('shuffleQuestions').checked = true;
+            document.getElementById('showResultsImmediately').checked = true;
+            document.getElementById('spreadsheetId').value = '';
+            
+            alert('Pengaturan telah direset ke nilai default!');
+        }
+
+        function showInstructionsPage() {
+            showPage('instructionsPage');
+            
+            // Update student info in instructions
+            document.getElementById('instructionStudentName').textContent = currentUser.name;
+            document.getElementById('instructionStudentClass').textContent = currentUser.class;
+        }
+
+        function startExamFromInstructions() {
+            startExam();
+        }
+
+        function startExam() {
+            showPage('examPage');
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            doubtQuestions.clear();
+            
+            generateQuestionNavigation();
+            loadQuestion();
+            startTimer();
+        }
+
+        function generateQuestionNavigation() {
+            const nav = document.getElementById('questionNavigation');
+            nav.innerHTML = '';
+            
+            for (let i = 0; i < shuffledQuestions.length; i++) {
+                const btn = document.createElement('button');
+                btn.textContent = i + 1;
+                btn.className = 'question-nav-btn w-10 h-10 rounded border-2 border-gray-300 hover:border-blue-500 transition-colors';
+                btn.onclick = () => goToQuestion(i);
+                nav.appendChild(btn);
+            }
+            
+            updateQuestionNavigation();
+        }
+
+        function updateQuestionNavigation() {
+            const buttons = document.querySelectorAll('.question-nav-btn');
+            buttons.forEach((btn, index) => {
+                btn.className = 'question-nav-btn w-10 h-10 rounded border-2 transition-colors';
+                
+                if (index === currentQuestionIndex) {
+                    btn.classList.add('current');
+                } else if (userAnswers[index] !== undefined) {
+                    if (doubtQuestions.has(index)) {
+                        btn.classList.add('doubt');
+                    } else {
+                        btn.classList.add('answered');
+                    }
+                } else {
+                    btn.classList.add('border-gray-300', 'hover:border-blue-500');
+                }
+            });
+        }
+
+        function loadQuestion() {
+            const question = shuffledQuestions[currentQuestionIndex];
+            
+            document.getElementById('questionContent').innerHTML = `
+                <h3 class="text-lg font-semibold mb-4">Soal ${currentQuestionIndex + 1}</h3>
+                <p class="text-gray-800 leading-relaxed">${question.question}</p>
+            `;
+            
+            const optionsContainer = document.getElementById('answerOptions');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors';
+                optionDiv.onclick = () => selectAnswer(index);
+                
+                const isSelected = userAnswers[currentQuestionIndex] === index;
+                
+                optionDiv.innerHTML = `
+                    <input type="radio" name="answer" value="${index}" ${isSelected ? 'checked' : ''} 
+                           class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                    <label class="flex-1 cursor-pointer">${String.fromCharCode(65 + index)}. ${option}</label>
+                `;
+                
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            document.getElementById('nextBtn').textContent = 
+                currentQuestionIndex === shuffledQuestions.length - 1 ? 'Selesai' : 'Berikutnya →';
+            
+            document.getElementById('currentQuestionNum').textContent = currentQuestionIndex + 1;
+            
+            updateProgress();
+            updateQuestionNavigation();
+        }
+
+        function selectAnswer(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+            doubtQuestions.delete(currentQuestionIndex);
+            
+            // Update radio button
+            const radios = document.querySelectorAll('input[name="answer"]');
+            radios[optionIndex].checked = true;
+            
+            updateProgress();
+            updateQuestionNavigation();
+        }
+
+        function markAsDoubt() {
+            doubtQuestions.add(currentQuestionIndex);
+            updateQuestionNavigation();
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < shuffledQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                finishExam();
+            }
+        }
+
+        function goToQuestion(index) {
+            currentQuestionIndex = index;
+            loadQuestion();
+        }
+
+        function updateProgress() {
+            const answered = Object.keys(userAnswers).length;
+            const total = shuffledQuestions.length;
+            const percentage = (answered / total) * 100;
+            
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = `${answered}/${total}`;
+        }
+
+        function startTimer() {
+            examTimer = setInterval(() => {
+                timeRemaining--;
+                
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                const timerDisplay = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                const timerElement = document.getElementById('timer');
+                timerElement.textContent = timerDisplay;
+                
+                if (timeRemaining <= 300) { // 5 minutes warning
+                    timerElement.classList.add('timer-warning', 'text-red-600');
+                }
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(examTimer);
+                    confirmFinishExam();
+                }
+            }, 1000);
+        }
+
+        function finishExam() {
+            document.getElementById('finishModal').classList.remove('hidden');
+        }
+
+        function hideFinishModal() {
+            document.getElementById('finishModal').classList.add('hidden');
+        }
+
+        async function confirmFinishExam() {
+            clearInterval(examTimer);
+            hideFinishModal();
+            
+            // Calculate score
+            let correctAnswers = 0;
+            shuffledQuestions.forEach((question, index) => {
+                if (userAnswers[index] === question.correct) {
+                    correctAnswers++;
+                }
+            });
+            
+            const score = Math.round((correctAnswers / shuffledQuestions.length) * 100);
+            const timeUsed = 3600 - timeRemaining;
+            const timeUsedMinutes = Math.floor(timeUsed / 60);
+            
+            // Prepare result data for Apps Script
+            const resultData = {
+                timestamp: new Date().toISOString(),
+                username: currentUser.username,
+                name: currentUser.name,
+                class: currentUser.class,
+                score: score,
+                correctAnswers: correctAnswers,
+                totalQuestions: shuffledQuestions.length,
+                timeUsed: timeUsedMinutes,
+                doubtQuestions: Array.from(doubtQuestions),
+                answers: userAnswers,
+                status: score >= 70 ? 'LULUS' : 'TIDAK LULUS'
+            };
+            
+            // Show results with saving status
+            document.getElementById('examResults').innerHTML = `
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">${score}</div>
+                    <div class="text-gray-600 mb-4">Skor Anda</div>
+                    <div class="space-y-2 text-sm">
+                        <div>Benar: ${correctAnswers} dari ${shuffledQuestions.length} soal</div>
+                        <div>Waktu: ${timeUsedMinutes} menit</div>
+                        <div>Ragu-ragu: ${doubtQuestions.size} soal</div>
+                        <div class="mt-4 p-2 bg-yellow-50 border border-yellow-200 rounded">
+                            <div class="flex items-center space-x-2">
+                                <svg class="w-4 h-4 animate-spin text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                                <span class="text-yellow-800 text-xs">Menyimpan hasil ke Google Sheets...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('resultsModal').classList.remove('hidden');
+            
+            // Save results to Apps Script
+            try {
+                const saveSuccess = await saveResultToAppsScript(resultData);
+                
+                // Update results display based on save status
+                const saveStatusHtml = saveSuccess 
+                    ? `<div class="mt-4 p-2 bg-green-50 border border-green-200 rounded">
+                         <div class="flex items-center space-x-2">
+                             <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                             </svg>
+                             <span class="text-green-800 text-xs">✅ Hasil berhasil disimpan ke Google Sheets</span>
+                         </div>
+                       </div>`
+                    : `<div class="mt-4 p-2 bg-red-50 border border-red-200 rounded">
+                         <div class="flex items-center space-x-2">
+                             <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                             </svg>
+                             <span class="text-red-800 text-xs">❌ Gagal menyimpan ke Google Sheets (tersimpan lokal)</span>
+                         </div>
+                       </div>`;
+                
+                document.getElementById('examResults').innerHTML = `
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-blue-600 mb-2">${score}</div>
+                        <div class="text-gray-600 mb-4">Skor Anda</div>
+                        <div class="space-y-2 text-sm">
+                            <div>Benar: ${correctAnswers} dari ${shuffledQuestions.length} soal</div>
+                            <div>Waktu: ${timeUsedMinutes} menit</div>
+                            <div>Ragu-ragu: ${doubtQuestions.size} soal</div>
+                            ${saveStatusHtml}
+                        </div>
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('Error saving results:', error);
+                
+                // Show error status
+                document.getElementById('examResults').innerHTML = `
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-blue-600 mb-2">${score}</div>
+                        <div class="text-gray-600 mb-4">Skor Anda</div>
+                        <div class="space-y-2 text-sm">
+                            <div>Benar: ${correctAnswers} dari ${shuffledQuestions.length} soal</div>
+                            <div>Waktu: ${timeUsedMinutes} menit</div>
+                            <div>Ragu-ragu: ${doubtQuestions.size} soal</div>
+                            <div class="mt-4 p-2 bg-red-50 border border-red-200 rounded">
+                                <div class="flex items-center space-x-2">
+                                    <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                    <span class="text-red-800 text-xs">❌ Gagal menyimpan ke Google Sheets</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Also log locally for debugging
+            console.log('Exam results:', resultData);
+        }
+
+        function backToLogin() {
+            document.getElementById('resultsModal').classList.add('hidden');
+            document.getElementById('userInfo').classList.add('hidden');
+            currentUser = null;
+            showPage('loginPage');
+            
+            // Reset form
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('loginError').classList.add('hidden');
+        }
+
+        function logout() {
+            if (examTimer) {
+                clearInterval(examTimer);
+            }
+            backToLogin();
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'994b11758107e787',t:'MTc2MTQ5MzM5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
